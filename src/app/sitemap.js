@@ -1,6 +1,19 @@
 import { collection, getDocs, query, limit } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
+function toValidDate(value) {
+  if (!value) return new Date();
+  let date;
+  if (typeof value?.toDate === "function") {
+    date = value.toDate();
+  } else if (typeof value?.seconds === "number") {
+    date = new Date(value.seconds * 1000);
+  } else {
+    date = new Date(value);
+  }
+  return Number.isNaN(date.getTime()) ? new Date() : date;
+}
+
 export default async function sitemap() {
   const baseUrl = "https://mahasell.in";
 
@@ -133,7 +146,7 @@ export default async function sitemap() {
         const slug = data.slug || docSnap.id;
         return {
           url: `${baseUrl}/product/${slug}`,
-          lastModified: data.updatedAt ? new Date(data.updatedAt) : new Date(),
+          lastModified: toValidDate(data.updatedAt),
           changeFrequency: "weekly",
           priority: 0.8,
         };
