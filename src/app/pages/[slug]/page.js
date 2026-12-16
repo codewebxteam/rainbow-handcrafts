@@ -1,0 +1,679 @@
+"use client";
+
+import { use } from "react";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { 
+  Sparkles, 
+  ShieldCheck, 
+  Truck, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  HelpCircle, 
+  Scissors, 
+  RotateCcw, 
+  FileText, 
+  Lock, 
+  Clock, 
+  CheckCircle2, 
+  Award,
+  ChevronRight,
+  Check,
+  MessageCircle,
+  ExternalLink
+} from "lucide-react";
+import { useStoreConfig } from "@/context/StoreConfigContext";
+
+// Dynamic Contact Us Content component reading live settings from StoreConfigContext
+function DynamicContactUsContent({ config }) {
+  const phone = config?.contact?.phone || "+91 9770150015";
+  const whatsapp = config?.contact?.whatsapp || config?.contact?.phone || "+91 9770150015";
+  const email = config?.contact?.email || "info@mahasell.in";
+  const address = config?.contact?.address || "Maha Sell India • Online Operations & Customer Support Desk";
+  const workingHours = config?.contact?.workingHours || "Open All 7 Days: 10:00 AM – 9:00 PM IST";
+
+  const cleanPhone = phone.replace(/[^0-9+]/g, '');
+  const cleanWhatsapp = whatsapp.replace(/[^0-9]/g, '');
+
+  return (
+    <div className="space-y-8 text-stone-700">
+      {/* Top 3 Direct Contact Channels Grid: WhatsApp | Direct Call | Official Email */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        {/* Card 1: WhatsApp Concierge */}
+        <div className="p-6 bg-white rounded-3xl border border-emerald-500/30 shadow-xs flex flex-col justify-between space-y-4 hover:border-emerald-500 transition-all group bg-gradient-to-b from-white to-emerald-50/20">
+          <div className="space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+              <MessageCircle className="w-5 h-5" />
+            </div>
+            <span className="text-[10px] uppercase font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full inline-block">
+              Fastest Response
+            </span>
+            <h3 className="font-serif-luxury text-lg font-bold text-stone-900">WhatsApp Support</h3>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              Connect directly for quick order status, size assistance, product inquiries, and fast support.
+            </p>
+            <div className="pt-2">
+              <span className="text-[11px] font-semibold text-stone-500 block">WhatsApp Number:</span>
+              <span className="font-bold text-base text-[#3E0C15]">{whatsapp}</span>
+            </div>
+            <p className="text-[11px] text-emerald-700 font-medium">Fast &amp; Helpful Response Team</p>
+          </div>
+
+          <a
+            href={`https://wa.me/${cleanWhatsapp}?text=Hello%20Maha%20Sell%2C%20I%20have%20an%20inquiry`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-3 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all active:scale-95 text-center cursor-pointer"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+
+        {/* Card 2: Direct Call Helpline */}
+        <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-xs flex flex-col justify-between space-y-4 hover:border-amber-700 transition-all group bg-gradient-to-b from-white to-amber-50/20">
+          <div className="space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center">
+              <Phone className="w-5 h-5" />
+            </div>
+            <span className="text-[10px] uppercase font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full inline-block">
+              Direct Helpline
+            </span>
+            <h3 className="font-serif-luxury text-lg font-bold text-stone-900">Direct Call Helpline</h3>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              Speak directly with our dedicated customer support &amp; shopping assistance team.
+            </p>
+            <div className="pt-2">
+              <span className="text-[11px] font-semibold text-stone-500 block">Helpline Number:</span>
+              <span className="font-bold text-base text-[#3E0C15]">{phone}</span>
+            </div>
+            <p className="text-[11px] text-amber-800 font-medium">{workingHours}</p>
+          </div>
+
+          <a
+            href={`tel:${cleanPhone}`}
+            className="w-full py-3 px-4 rounded-full bg-[#3E0C15] hover:bg-[#571520] text-[#F7EFCF] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all active:scale-95 text-center cursor-pointer"
+          >
+            <Phone className="w-4 h-4" />
+            <span>Call {phone}</span>
+          </a>
+        </div>
+
+        {/* Card 3: Official Email Support */}
+        <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-xs flex flex-col justify-between space-y-4 hover:border-amber-700 transition-all group bg-gradient-to-b from-white to-stone-50/40">
+          <div className="space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-stone-100 text-stone-800 flex items-center justify-center">
+              <Mail className="w-5 h-5" />
+            </div>
+            <span className="text-[10px] uppercase font-bold text-stone-700 bg-stone-200 px-2.5 py-0.5 rounded-full inline-block">
+              Official Desk
+            </span>
+            <h3 className="font-serif-luxury text-lg font-bold text-stone-900">Official Email Support</h3>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              For order inquiries, bulk purchases, product support, and merchant queries.
+            </p>
+            <div className="pt-2">
+              <span className="text-[11px] font-semibold text-stone-500 block">Email Address:</span>
+              <span className="font-bold text-xs text-[#3E0C15] break-all block">{email}</span>
+            </div>
+            <p className="text-[11px] text-stone-500">Replies within 2 to 4 business hours</p>
+          </div>
+
+          <a
+            href={`mailto:${email}`}
+            className="w-full py-3 px-4 rounded-full bg-stone-800 hover:bg-stone-900 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all active:scale-95 text-center cursor-pointer"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Email Us</span>
+          </a>
+        </div>
+
+      </div>
+
+      {/* Maha Sell Operations & Support Desk */}
+      <div className="p-6 sm:p-8 bg-white rounded-3xl border border-amber-900/15 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+              <MapPin className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-[10px] uppercase font-bold text-amber-800 tracking-wider">Customer Operations &amp; Support</span>
+              <h3 className="font-serif-luxury text-xl font-bold text-stone-900">
+                Maha Sell Operations Center
+              </h3>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0 self-start sm:self-auto">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>{workingHours}</span>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+          <div className="space-y-3">
+            <h4 className="font-bold text-stone-900 uppercase tracking-wider text-xs">Official Physical Address:</h4>
+            <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 text-stone-700 leading-relaxed font-mono text-xs">
+              <p className="whitespace-pre-line">{address}</p>
+            </div>
+          </div>
+
+          <div className="space-y-4 flex flex-col justify-between">
+            <div className="space-y-3">
+              <h4 className="font-bold text-stone-900 uppercase tracking-wider text-xs">Operating Hours &amp; Visits:</h4>
+              <div className="space-y-2 text-xs text-stone-600">
+                <p className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-amber-800 shrink-0" />
+                  <span><strong>Timings:</strong> {workingHours}</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Express doorstep delivery across 19,000+ PIN codes in India</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-amber-800 shrink-0" />
+                  <span>100% Original Products with 7-Day Easy Returns</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={`tel:${cleanPhone}`}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-amber-100 hover:bg-amber-200 text-[#3E0C15] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>Call Helpline</span>
+              </a>
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Email Support</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Self-Service Links: Track Order | Returns | FAQs */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <Link
+          href="/track"
+          className="p-4 bg-white rounded-2xl border border-stone-200 hover:border-amber-700 transition-all shadow-xs flex items-center justify-between group"
+        >
+          <div className="flex items-center gap-3">
+            <Truck className="w-5 h-5 text-amber-800 shrink-0" />
+            <div>
+              <h5 className="font-bold text-stone-900 text-xs">Track Your Order</h5>
+              <p className="text-[11px] text-stone-500">Live courier tracking</p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-amber-800 group-hover:translate-x-0.5 transition-all" />
+        </Link>
+
+        <Link
+          href="/refund-policy"
+          className="p-4 bg-white rounded-2xl border border-stone-200 hover:border-amber-700 transition-all shadow-xs flex items-center justify-between group"
+        >
+          <div className="flex items-center gap-3">
+            <RotateCcw className="w-5 h-5 text-amber-800 shrink-0" />
+            <div>
+              <h5 className="font-bold text-stone-900 text-xs">Easy 7-Day Returns</h5>
+              <p className="text-[11px] text-stone-500">Doorstep reverse pickup</p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-amber-800 group-hover:translate-x-0.5 transition-all" />
+        </Link>
+
+        <Link
+          href="/pages/faq"
+          className="p-4 bg-white rounded-2xl border border-stone-200 hover:border-amber-700 transition-all shadow-xs flex items-center justify-between group"
+        >
+          <div className="flex items-center gap-3">
+            <HelpCircle className="w-5 h-5 text-amber-800 shrink-0" />
+            <div>
+              <h5 className="font-bold text-stone-900 text-xs">Read FAQs</h5>
+              <p className="text-[11px] text-stone-500">Silk care, sizing &amp; orders</p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-amber-800 group-hover:translate-x-0.5 transition-all" />
+        </Link>
+      </div>
+
+    </div>
+  );
+}
+
+const STATIC_PAGES_DATA = {
+  // 1. ABOUT US
+  "about-us": {
+    badge: "Heritage & Craft",
+    title: "The Rainbow Art & Craft Story: Handcrafted with Love",
+    subtitle: "A dedicated journey of authentic handcrafted home decor, artisanal creations, and India's finest craft traditions.",
+    content: (
+      <div className="space-y-8 text-stone-700 leading-relaxed text-sm sm:text-base">
+        <p>
+          Rooted in authentic creativity, <strong>Rainbow Art & Craft</strong> was born with a singular mission: to bring heartfelt handmade decor, personalized gifts, and joyful artisanal creations straight from master creators to your home.
+        </p>
+        <p>
+          Each creation in our studio is crafted by hand using natural materials—terracotta clay, macrame knotting, resin casting, and seasoned reclaimed wood. We celebrate real people, genuine creativity, and timeless handcrafted warmth.
+        </p>
+
+        {/* 3 Metrics */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 my-8">
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm text-center">
+            <span className="font-serif-luxury text-3xl sm:text-4xl font-bold text-amber-800 block">150+</span>
+            <span className="text-xs uppercase tracking-wider text-stone-500 font-semibold mt-1 block">Master Artisans & Creators</span>
+          </div>
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm text-center">
+            <span className="font-serif-luxury text-3xl sm:text-4xl font-bold text-amber-800 block">100%</span>
+            <span className="text-xs uppercase tracking-wider text-stone-500 font-semibold mt-1 block">Handmade Authenticity</span>
+          </div>
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm text-center">
+            <span className="font-serif-luxury text-3xl sm:text-4xl font-bold text-amber-800 block">50,000+</span>
+            <span className="text-xs uppercase tracking-wider text-stone-500 font-semibold mt-1 block">Homes Enriched with Love</span>
+          </div>
+        </div>
+
+        <h3 className="font-serif-luxury text-2xl font-bold text-[#3E0C15] pt-4">Our Three Pillars of Purity</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div className="p-5 bg-white rounded-2xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm mb-1">Authentic Pit-Looms</h4>
+            <p className="text-stone-600">Zero power-loom compromise. Every warp and weft is tensioned manually by hand.</p>
+          </div>
+          <div className="p-5 bg-white rounded-2xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm mb-1">Direct Artisan Welfare</h4>
+            <p className="text-stone-600">Fair-trade commissions ensuring sustainable livelihoods for weaving clusters.</p>
+          </div>
+          <div className="p-5 bg-white rounded-2xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm mb-1">Heirloom Longevity</h4>
+            <p className="text-stone-600">Crafted to be cherished and passed down through generations with reverence.</p>
+          </div>
+        </div>
+      </div>
+    )
+  },
+
+  // 2. CONTACT US (Dynamic from Firestore)
+  "contact-us": {
+    badge: "Direct Patron Concierge",
+    title: "Get in Touch with Maha Sell",
+    subtitle: "Direct access to our customer assistance team, order support, and flagship boutique. Connect instantly via WhatsApp, Phone, or Email without any waiting forms.",
+    render: (config) => <DynamicContactUsContent config={config} />
+  },
+
+  // 3. SHIPPING POLICY
+  "shipping-policy": {
+    badge: "Logistics & Delivery",
+    title: "Worldwide Shipping & Insured Transit Policy",
+    subtitle: "Complimentary worldwide express shipping with full tamper-evident insurance and tracking.",
+    content: (
+      <div className="space-y-6 text-stone-700 leading-relaxed text-sm sm:text-base">
+        <p>Every Maha Sell order is hand-inspected, wrapped in protective packaging, and dispatched with 100% transit insurance.</p>
+        
+        <div className="space-y-4">
+          <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
+            <h4 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <Truck className="w-4 h-4 text-amber-700" />
+              <span>Domestic Deliveries (Across All India PIN Codes)</span>
+            </h4>
+            <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              <strong>Free Express Air Shipping</strong> on all orders. Major metro deliveries (Delhi NCR, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad) arrive within 2 to 4 business days via BlueDart Air / Delhivery Express.
+            </p>
+          </div>
+
+          <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
+            <h4 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-amber-700" />
+              <span>International Deliveries (USA, UK, UAE, Canada, Australia, Singapore)</span>
+            </h4>
+            <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Dispatched via DHL Express International with tracking. Complimentary on all orders above ₹50,000 (approx $600 USD). Delivered in 4 to 7 business days worldwide.
+            </p>
+          </div>
+
+          <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
+            <h4 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+              <Clock className="w-4 h-4 text-amber-700" />
+              <span>Personalized & Custom Craft Orders</span>
+            </h4>
+            <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Orders requiring custom name engraving, personalized resin art, or custom color finishes require 2-3 additional crafting days before courier dispatch.
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  },
+
+  // 4. RETURN POLICY
+  "return-policy": {
+    badge: "Customer Delight",
+    title: "7-Day Complimentary Replacement & Return Policy",
+    subtitle: "Effortless doorstep returns and replacements to ensure total peace of mind.",
+    content: (
+      <div className="space-y-6 text-stone-700 leading-relaxed text-sm sm:text-base">
+        <p>
+          At Rainbow Art & Craft, your complete delight is our commitment. If you are not completely satisfied with your purchase or if an item arrives damaged in transit, we provide a hassle-free 7-day replacement or return policy.
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div className="p-5 bg-white rounded-2xl border border-stone-200 text-center">
+            <RotateCcw className="w-6 h-6 text-amber-600 mx-auto mb-2" />
+            <h4 className="font-bold text-stone-900">7-Day Window</h4>
+            <p className="text-stone-500 mt-1">Initiate return within 7 days of package delivery.</p>
+          </div>
+          <div className="p-5 bg-white rounded-2xl border border-stone-200 text-center">
+            <Truck className="w-6 h-6 text-amber-600 mx-auto mb-2" />
+            <h4 className="font-bold text-stone-900">Free Doorstep Pickup</h4>
+            <p className="text-stone-500 mt-1">We arrange reverse pickup from your home address.</p>
+          </div>
+          <div className="p-5 bg-white rounded-2xl border border-stone-200 text-center">
+            <CheckCircle2 className="w-6 h-6 text-amber-600 mx-auto mb-2" />
+            <h4 className="font-bold text-stone-900">Full 100% Refund</h4>
+            <p className="text-stone-500 mt-1">Reimbursed to original payment method in 48 hours.</p>
+          </div>
+        </div>
+
+        <h4 className="font-bold text-stone-900 text-sm pt-2">Return Guidelines</h4>
+        <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-stone-600">
+          <li>The product must remain unused and in its original protective craft packaging.</li>
+          <li>Any transit damage is covered 100% with immediate priority replacement.</li>
+          <li>For custom-engraved or personalized items, our dedicated team will assist with personalized solutions.</li>
+        </ul>
+      </div>
+    )
+  },
+
+  // 5. PRIVACY POLICY
+  "privacy-policy": {
+    badge: "Trust & Security",
+    title: "Privacy & Data Protection Policy",
+    subtitle: "How we protect, encrypt, and respect your personal information across all platforms.",
+    content: (
+      <div className="space-y-6 text-stone-700 leading-relaxed text-xs sm:text-sm">
+        <p>
+          SP Gooseberry Textile Pvt. Ltd. (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is committed to protecting the privacy, confidentiality, and security of all customers and website visitors.
+        </p>
+        
+        <div className="space-y-4">
+          <div className="p-4 bg-white rounded-xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm">1. Information We Collect</h4>
+            <p className="text-stone-600 mt-1">We collect name, email address, mobile number, shipping destination, and sizing preferences only to process and fulfill your orders.</p>
+          </div>
+          <div className="p-4 bg-white rounded-xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm">2. 256-Bit Payment Encryption</h4>
+            <p className="text-stone-600 mt-1">We do not store credit card numbers, CVVs, or bank passwords. All financial transactions are processed through RBI-compliant, PCI-DSS Level 1 certified payment gateways.</p>
+          </div>
+          <div className="p-4 bg-white rounded-xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm">3. No Third-Party Data Sharing</h4>
+            <p className="text-stone-600 mt-1">Your contact data is never rented, monetized, or sold to third-party marketers. We only communicate regarding order updates and exclusive shopping privileges.</p>
+          </div>
+        </div>
+      </div>
+    )
+  },
+
+  // 6. TERMS & CONDITIONS
+  "terms-conditions": {
+    badge: "Legal Terms",
+    title: "Terms of Service & Commercial Conditions",
+    subtitle: "Official terms governing orders, pricing, warranties, and consumer rights.",
+    content: (
+      <div className="space-y-6 text-stone-700 leading-relaxed text-xs sm:text-sm">
+        <p>
+          By accessing or ordering from MAHA SELL, you agree to be bound by the following terms and commercial standards.
+        </p>
+
+        <div className="space-y-4">
+          <div className="p-4 bg-white rounded-xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm">1. Product Quality & Standards</h4>
+            <p className="text-stone-600 mt-1">Every product showcased on Maha Sell undergoes multi-tier quality checks. Subtle color variations may occur depending on digital display calibration and photographic studio lighting.</p>
+          </div>
+          <div className="p-4 bg-white rounded-xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm">2. Pricing & Currency</h4>
+            <p className="text-stone-600 mt-1">All prices displayed are in Indian Rupees (INR) inclusive of statutory GST. Express delivery and COD are available across serviceable pincodes.</p>
+          </div>
+          <div className="p-4 bg-white rounded-xl border border-stone-200">
+            <h4 className="font-bold text-stone-900 text-sm">3. Intellectual Property</h4>
+            <p className="text-stone-600 mt-1">All motifs, photography, brand imagery, and editorial chronicles are the registered intellectual property of SP Gooseberry Textile Pvt. Ltd.</p>
+          </div>
+        </div>
+      </div>
+    )
+  },
+
+  // 7. FAQ
+  "faq": {
+    badge: "Customer Help Desk",
+    title: "Frequently Asked Questions",
+    subtitle: "Answers to common inquiries regarding products, order tracking, shipping, and delivery.",
+    render: (config) => {
+      const whatsapp = config?.contact?.whatsapp || config?.contact?.phone || "+91 9770150015";
+      const email = config?.contact?.email || "info@mahasell.in";
+      return (
+        <div className="space-y-4 text-xs sm:text-sm text-stone-700">
+          {[
+            {
+              q: "Are all Maha Sell products verified and quality guaranteed?",
+              a: "Yes. Every item is verified by our quality control inspection team. Verified authenticity seals and quality checks accompany each product."
+            },
+            {
+              q: "What categories and products are available on Maha Sell?",
+              a: "We offer trending, high-quality collections across Men's Wear, Women's Wear, Kids' Wear, and Footwear with mega discounts and wholesale value."
+            },
+            {
+              q: "How does delivery and order tracking work?",
+              a: "All orders are dispatched quickly via premium courier partners. You receive live SMS and tracking updates, and can track your order status anytime on our website."
+            },
+            {
+              q: "Can I cancel or modify my order?",
+              a: `Orders can be modified or cancelled within 12 hours of placement before dispatch. Simply contact our support team on Call/WhatsApp at ${whatsapp} or email ${email}.`
+            },
+            {
+              q: "What payment methods are accepted?",
+              a: "We accept UPI (Google Pay, PhonePe, Paytm, CRED), Net Banking across 50+ Indian banks, Visa, MasterCard, American Express, RuPay, and Cash on Delivery."
+            }
+          ].map((faq, i) => (
+            <div key={i} className="p-5 bg-white rounded-2xl border border-stone-200 space-y-1.5 shadow-sm">
+              <h4 className="font-bold text-stone-900 text-sm sm:text-base font-serif-luxury">{faq.q}</h4>
+              <p className="text-stone-600 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      );
+    }
+  },
+
+  // 8. SIZE GUIDE
+  "size-guide": {
+    badge: "Dimensions & Sizing",
+    title: "Handcrafted Decor Dimensions & Sizing Guide",
+    subtitle: "Standard measurements and dimensions for wall art, planters, clocks, and home accents.",
+    content: (
+      <div className="space-y-6 text-stone-700 leading-relaxed text-xs sm:text-sm">
+        <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm space-y-2">
+          <h4 className="font-bold text-stone-900 text-sm">Product Dimensions Overview</h4>
+          <p>Every piece is individually handcrafted. Minor variations in grain, texture, and size (within 0.5 inches) are marks of authentic craftsmanship.</p>
+        </div>
+
+        <h4 className="font-bold text-stone-900 text-sm pt-2">Standard Category Sizing Guide</h4>
+        <div className="overflow-x-auto">
+          <table className="w-full bg-white rounded-2xl border border-stone-200 text-xs text-left">
+            <thead className="bg-stone-50 border-b border-stone-200 text-stone-900 font-bold uppercase tracking-wider">
+              <tr>
+                <th className="p-3">Product Category</th>
+                <th className="p-3">Standard Dimensions</th>
+                <th className="p-3">Approx Weight</th>
+                <th className="p-3">Best Recommended Placement</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100 text-stone-600">
+              <tr><td className="p-3 font-bold text-stone-900">Macrame Wall Hanging</td><td className="p-3">36&quot; × 16&quot; (L × W)</td><td className="p-3">450g</td><td className="p-3">Living room, bedroom, hallway</td></tr>
+              <tr><td className="p-3 font-bold text-stone-900">Terracotta Planter</td><td className="p-3">8&quot; × 6&quot; (H × Dia)</td><td className="p-3">1.2 kg</td><td className="p-3">Balcony, study table, corner desk</td></tr>
+              <tr><td className="p-3 font-bold text-stone-900">Resin Art Wall Clock</td><td className="p-3">12&quot; or 14&quot; Diameter</td><td className="p-3">1.5 kg</td><td className="p-3">Living room, dining hall</td></tr>
+              <tr><td className="p-3 font-bold text-stone-900">Carved Wooden Photo Frame</td><td className="p-3">Fits 6&quot; × 4&quot; or 7&quot; × 5&quot; photo</td><td className="p-3">400g</td><td className="p-3">Bedside table, work desk, wall</td></tr>
+              <tr><td className="p-3 font-bold text-stone-900">Artisan Diyas &amp; Candle Sets</td><td className="p-3">Set of 4 / 6 (4&quot; each)</td><td className="p-3">600g set</td><td className="p-3">Pooja room, entryway, dining</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )
+  },
+
+  // 9. CARE GUIDE
+  "care-guide": {
+    badge: "Craft Preservation",
+    title: "Handmade Decor Care & Maintenance Guide",
+    subtitle: "Simple rituals to cherish and preserve your handcrafted treasures for years to come.",
+    content: (
+      <div className="space-y-6 text-stone-700 leading-relaxed text-xs sm:text-sm">
+        <div className="p-5 bg-amber-50 border border-amber-200 rounded-2xl">
+          <h4 className="font-bold text-stone-900 text-sm mb-1">Golden Rule of Handcrafted Care</h4>
+          <p className="text-stone-700">Keep in a dry indoor environment. Gently wipe with a soft, clean dry cloth or feather duster.</p>
+        </div>
+        <ul className="space-y-3 list-disc pl-5 text-stone-600">
+          <li><strong>Terracotta & Clay:</strong> Avoid soaking in water. Wipe clean with a dry or lightly damp cloth.</li>
+          <li><strong>Macrame & Fiber Art:</strong> Gently shake or use a soft dry brush to remove dust. Spot clean only if needed.</li>
+          <li><strong>Resin & Glass:</strong> Clean with a microfiber cloth. Avoid harsh chemical cleaners or abrasive scouring pads.</li>
+          <li><strong>Carved Wood:</strong> Keep away from extreme moisture or direct prolonged sunlight to preserve rich wood grain and color.</li>
+        </ul>
+      </div>
+    )
+  },
+
+  // 10. STORES
+  "stores": {
+    badge: "Flagship Boutiques",
+    title: "Visit Our Flagship Salons & Showrooms",
+    subtitle: "Experience the tactile majesty of authentic Indian handlooms in person.",
+    render: (config) => {
+      const whatsapp = config?.contact?.whatsapp || config?.contact?.phone || "+91 9770150015";
+      const email = config?.contact?.email || "info@mahasell.in";
+      const address = config?.contact?.address || "Maha Sell India • Online Operations & Customer Support Desk";
+      const hours = config?.contact?.workingHours || "10:00 AM – 9:00 PM (All Days)";
+
+      return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs sm:text-sm text-stone-700">
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm space-y-2 col-span-1 sm:col-span-2 bg-gradient-to-br from-white to-amber-50/40">
+            <span className="text-[10px] font-bold text-[#9E7D2E] uppercase tracking-wider">Maha Sell Customer Operations &amp; Support Hub</span>
+            <h4 className="font-serif-luxury text-lg font-bold text-stone-900">Maha Sell Main Operations &amp; Support Desk</h4>
+            <p className="text-stone-600">{address}</p>
+            <p className="text-stone-500">Phone &amp; WhatsApp: {whatsapp} • Email: {email} • Hours: {hours}</p>
+          </div>
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm space-y-2">
+            <span className="text-[10px] font-bold text-[#9E7D2E] uppercase tracking-wider">New Delhi Flagship</span>
+            <h4 className="font-serif-luxury text-lg font-bold text-stone-900">Mehrauli Heritage Salon</h4>
+            <p className="text-stone-600">Heritage Lane, Near Qutub Minar, Mehrauli, New Delhi - 110030</p>
+            <p className="text-stone-500">Phone: +91 11 4982 0001 • Hours: 10:30 AM – 8:30 PM (All Days)</p>
+          </div>
+
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm space-y-2">
+            <span className="text-[10px] font-bold text-[#9E7D2E] uppercase tracking-wider">Mumbai Salon</span>
+            <h4 className="font-serif-luxury text-lg font-bold text-stone-900">Kala Ghoda Art District</h4>
+            <p className="text-stone-600">VB Gandhi Marg, Fort, Mumbai, Maharashtra - 400001</p>
+            <p className="text-stone-500">Phone: +91 22 2284 5500 • Hours: 11:00 AM – 8:00 PM (All Days)</p>
+          </div>
+
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm space-y-2">
+            <span className="text-[10px] font-bold text-[#9E7D2E] uppercase tracking-wider">Bengaluru Salon</span>
+            <h4 className="font-serif-luxury text-lg font-bold text-stone-900">Lavelle Road Flagship</h4>
+            <p className="text-stone-600">84/1 Lavelle Road, Shanthala Nagar, Bengaluru, Karnataka - 560001</p>
+            <p className="text-stone-500">Phone: +91 80 4123 9900 • Hours: 10:30 AM – 8:00 PM (All Days)</p>
+          </div>
+
+          <div className="p-6 bg-white rounded-3xl border border-amber-900/15 shadow-sm space-y-2">
+            <span className="text-[10px] font-bold text-[#9E7D2E] uppercase tracking-wider">Hyderabad Salon</span>
+            <h4 className="font-serif-luxury text-lg font-bold text-stone-900">Jubilee Hills Bridal Mansion</h4>
+            <p className="text-stone-600">Road No. 36, Jubilee Hills, Hyderabad, Telangana - 500033</p>
+            <p className="text-stone-500">Phone: +91 40 6677 8800 • Hours: 11:00 AM – 8:30 PM (All Days)</p>
+          </div>
+        </div>
+      );
+    }
+  }
+};
+
+// Aliases mapping
+STATIC_PAGES_DATA["silk-care"] = STATIC_PAGES_DATA["care-guide"];
+STATIC_PAGES_DATA["returns"] = STATIC_PAGES_DATA["return-policy"];
+STATIC_PAGES_DATA["refund-policy"] = STATIC_PAGES_DATA["return-policy"];
+STATIC_PAGES_DATA["cancellation-policy"] = STATIC_PAGES_DATA["return-policy"];
+STATIC_PAGES_DATA["terms-of-service"] = STATIC_PAGES_DATA["terms-conditions"];
+STATIC_PAGES_DATA["terms-and-conditions"] = STATIC_PAGES_DATA["terms-conditions"];
+STATIC_PAGES_DATA["terms"] = STATIC_PAGES_DATA["terms-conditions"];
+STATIC_PAGES_DATA["privacy"] = STATIC_PAGES_DATA["privacy-policy"];
+STATIC_PAGES_DATA["contact"] = STATIC_PAGES_DATA["contact-us"];
+
+export default function StaticPage({ params }) {
+  const unwrapped = use(params);
+  const { slug } = unwrapped;
+  const pageData = STATIC_PAGES_DATA[slug];
+  const { config } = useStoreConfig();
+
+  if (!pageData) {
+    return notFound();
+  }
+
+  const contentToRender = pageData.render 
+    ? pageData.render(config) 
+    : pageData.content;
+
+  return (
+    <>
+      <Navbar />
+
+      <main className="w-full bg-[#FAF7F2] min-h-screen py-10 sm:py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-amber-800 uppercase tracking-wider font-semibold mb-6">
+            <Link href="/" className="hover:text-stone-900">Home</Link>
+            <ChevronRight className="w-3 h-3 text-stone-400" />
+            <Link href="/pages/about-us" className="hover:text-stone-900">Information</Link>
+            <ChevronRight className="w-3 h-3 text-stone-400" />
+            <span className="text-stone-900">{pageData.badge || slug.replace("-", " ")}</span>
+          </nav>
+
+          {/* Page Header */}
+          <div className="text-center mb-10 sm:mb-14">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#9E7D2E] font-bold">
+              {pageData.badge || "Maha Sell Archives"}
+            </span>
+            <h1 className="font-serif-luxury text-3xl sm:text-4xl md:text-5xl font-semibold text-[#2D0A10] mt-2 mb-3 leading-tight">
+              {pageData.title}
+            </h1>
+            <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto leading-relaxed">
+              {pageData.subtitle}
+            </p>
+          </div>
+
+          {/* Page Content Container */}
+          <div className="bg-white/80 backdrop-blur-sm rounded-3xl border border-amber-900/10 p-6 sm:p-12 shadow-sm">
+            {contentToRender}
+          </div>
+
+          {/* Back to Crafts CTA footer */}
+          <div className="mt-12 text-center">
+            <Link
+              href="/collections"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#F6C41E] hover:bg-[#e0b012] text-stone-900 text-xs uppercase tracking-widest font-bold transition-all shadow-md active:scale-95 cursor-pointer"
+            >
+              <span>Explore Art & Craft Collections</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+        </div>
+      </main>
+
+      <Footer />
+    </>
+  );
+}

@@ -1,0 +1,71 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Home, Layers, Search, Heart, User } from "lucide-react";
+import { useCartWishlist } from "@/context/CartWishlistContext";
+import { useAuth } from "@/context/AuthContext";
+
+export default function MobileBottomNav() {
+  const pathname = usePathname();
+  const { wishlist } = useCartWishlist();
+  const { user } = useAuth();
+
+  if (
+    pathname.startsWith("/product/") || 
+    pathname.startsWith("/checkout") || 
+    pathname.startsWith("/admin") ||
+    pathname === "/login" ||
+    pathname === "/register"
+  ) {
+    return null;
+  }
+
+  const navItems = [
+    { label: "Home", href: "/", icon: Home, exact: true },
+    { label: "Categories", href: "/collections", icon: Layers },
+    { label: "Search", href: "/search", icon: Search },
+    { label: "Wishlist", href: "/wishlist", icon: Heart, badge: wishlist.length },
+    { label: "Account", href: user ? "/account" : "/login", icon: User },
+  ];
+
+  return (
+    <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 py-1.5 px-2 lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <nav className="flex items-center justify-around">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = item.exact 
+            ? pathname === item.href 
+            : pathname.startsWith(item.href);
+
+          return (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={`relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all active:scale-95 ${
+                isActive 
+                  ? "text-stone-950 font-bold" 
+                  : "text-stone-500 hover:text-stone-900 font-medium"
+              }`}
+            >
+              <div className="relative">
+                <Icon className={`w-5 h-5 ${isActive ? "stroke-[2.5px] scale-110 text-stone-950" : "stroke-[1.75px]"}`} />
+                {item.badge > 0 && (
+                  <span className="absolute -top-1.5 -right-2 bg-[#F6C41E] text-[#1E1B18] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+              <span className="text-[10px] tracking-tight mt-1">
+                {item.label}
+              </span>
+              {isActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F6C41E] -bottom-0.5 absolute" />
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
