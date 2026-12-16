@@ -1,4 +1,4 @@
-# Maha Sell
+# Rainbow Handcrafts
 
 India's premier e-commerce shopping destination featuring mega deals, unbeatable savings, and curated lifestyle collections. Built with Next.js, Tailwind CSS, and Framer Motion.
 
